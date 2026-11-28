@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: namevault-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_FILE
+        value: ./data/namevault.json
